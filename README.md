@@ -1,6 +1,6 @@
 # k-industry-sparkplug
 
-K1846 · 设备指标信封 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1846 · 设备指标信封 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Sparkplug B 工业设备指标信封解码，校验序号 0..255、正时间戳、数据类型与 is_null 缺测标记（缺测绝不按零入账）。
 
@@ -11,7 +11,7 @@ Sparkplug B 工业设备指标信封解码，校验序号 0..255、正时间戳�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_sparkplug;`：
 
 ```sh
-k add kense-labs/k-industry-sparkplug --version "^0.1.0"
+k add kense-labs/k-industry-sparkplug --version "^0.1.1"
 k lock
 k audit
 ```
