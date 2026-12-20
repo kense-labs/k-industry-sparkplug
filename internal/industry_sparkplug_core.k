@@ -1,4 +1,4 @@
-namespace core;
+namespace industry_sparkplug_core;
 
 import std;
 

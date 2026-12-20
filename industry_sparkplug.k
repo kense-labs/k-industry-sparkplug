@@ -1,7 +1,7 @@
 namespace industry_sparkplug;
 
 import std;
-import .internal.core;
+import .internal.industry_sparkplug_core;
 
 struct SparkplugMetric {
     ok:           bool = false,
@@ -23,7 +23,7 @@ fn decode_metric(seq: i64, ts_ms: i64, dtype: i64, is_null: bool, raw_val: i64) 
     if seq < 0 || seq > 255 || ts_ms <= 0 {
         return SparkplugMetric { ok: false, rc: 1, .. };
     }
-    if !core::valid_dtype(dtype) {
+    if !industry_sparkplug_core::valid_dtype(dtype) {
         return SparkplugMetric { ok: false, rc: 2, .. };
     }
     if is_null {
