@@ -1,9 +1,35 @@
 # k-industry-sparkplug
 
-**规划中 · Planned** · K1846 · P3 · [MIT](LICENSE)
+K1846 · 设备指标信封 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的设备指标信封库，属于「行业与生态 / 工业数据」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+Sparkplug B 工业设备指标信封解码，校验序号 0..255、正时间戳、数据类型与 is_null 缺测标记（缺测绝不按零入账）。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/industry.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`industry_sparkplug.k`](industry_sparkplug.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_sparkplug;`：
+
+```sh
+k add kense-labs/k-industry-sparkplug --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](industry_sparkplug.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：序号、时间戳、数据类型与 is_null 缺测组合共 16 组 Sparkplug 验证。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
