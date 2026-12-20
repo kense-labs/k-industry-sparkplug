@@ -1,0 +1,8 @@
+{
+  "scope": "Sparkplug B 工业设备指标信封解码，校验序号 0..255、正时间戳、数据类型与 is_null 缺测标记（缺测绝不按零入账）。",
+  "domain": "序号、时间戳、数据类型与 is_null 缺测组合共 16 组 Sparkplug 验证。",
+  "mutant": [
+    "    if is_null {",
+    "    if false {"
+  ]
+}
