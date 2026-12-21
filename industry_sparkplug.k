@@ -12,14 +12,14 @@ struct SparkplugMetric {
     value:        i64  = 0,
 }
 
-fn sparkplug_diagnostic(rc: i64) -> const u8[:] {
+inline fn sparkplug_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_seq_or_timestamp"; }
     if rc == 2 { return "unsupported_metric_datatype"; }
     return "null_metric_not_zero";
 }
 
-fn decode_metric(seq: i64, ts_ms: i64, dtype: i64, is_null: bool, raw_val: i64) -> SparkplugMetric {
+inline fn decode_metric(seq: i64, ts_ms: i64, dtype: i64, is_null: bool, raw_val: i64) -> SparkplugMetric {
     if seq < 0 || seq > 255 || ts_ms <= 0 {
         return SparkplugMetric { ok: false, rc: 1, .. };
     }
